@@ -1,0 +1,398 @@
+.view-content.xj-results-host {
+  position: relative;
+  isolation: isolate;
+}
+.xj-results-host > [inert] {
+  pointer-events: none;
+  opacity: 0;
+  animation: xj-ink-out 0.64s ease both;
+}
+.xj-results {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: auto;
+  outline: none;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+  animation: xj-sheet-in 0.84s ease both;
+}
+.xj-sheet {
+  width: min(970px, 90%);
+  margin: auto;
+  padding: clamp(32px, 9vh, 140px) 0 64px;
+  --ease-out: cubic-bezier(0.16, 0.72, 0.24, 1);
+}
+.xj-sheet > * {
+  animation: xj-rise 1.24s var(--ease-out) 0.32s both;
+}
+.xj-report-top,
+.xj-overview,
+.xj-metrics,
+.xj-bar,
+.xj-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.xj-report-top,
+.xj-metrics,
+.xj-primary,
+.xj-bar {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.xj-report-top {
+  padding-bottom: clamp(24px, 5vh, 70px);
+}
+.xj-report-top button,
+.xj-tabs button,
+.xj-transport select {
+  color: var(--text-muted);
+  background: transparent;
+  box-shadow: none;
+}
+.xj-report-top button:hover,
+.xj-tabs button:hover {
+  color: var(--text-normal);
+}
+.xj-overview {
+  gap: 6%;
+  align-items: center;
+}
+.xj-primary strong {
+  display: block;
+  color: var(--text-accent);
+  font-size: clamp(52px, 9cqw, 96px);
+  letter-spacing: -0.05em;
+  line-height: 1.14;
+  font-weight: 450;
+}
+.xj-plot {
+  flex: 1;
+  min-width: 0;
+  animation: xj-wave-in 1.65s var(--ease-out) 0.58s both;
+}
+.xj-chart {
+  position: relative;
+}
+.xj-chart canvas {
+  width: 100%;
+  height: clamp(104px, 16vh, 185px);
+  display: block;
+}
+.xj-metrics {
+  margin: clamp(26px, 5vh, 62px) 0 24px;
+  animation-delay: 0.56s;
+}
+.xj-metrics strong {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(21px, 3.4cqw, 36px);
+  color: var(--text-normal);
+  font-weight: 450;
+}
+.xj-sheet .xj-transport {
+  padding: 16px 0;
+  border-top: 1px solid var(--background-modifier-border);
+  justify-content: flex-start;
+  animation-delay: 0.72s;
+}
+.xj-transport select {
+  margin-left: auto;
+}
+.xj-sheet .xj-tabs {
+  animation-delay: 0.8s;
+}
+.xj-sheet .xj-body {
+  animation-delay: 0.88s;
+  height: auto;
+  max-height: 35vh;
+  min-height: 90px;
+  line-height: 2;
+}
+@keyframes xj-ink-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes xj-sheet-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes xj-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes xj-wave-in {
+  from {
+    opacity: 0;
+    transform: scaleY(0.28);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+@container (width < 530px) {
+  .xj-overview {
+    display: block;
+  }
+  .xj-primary strong {
+    font-size: 48px;
+  }
+  .xj-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .xj-sheet {
+    padding-top: 22px;
+  }
+  .xj-sheet .xj-transport select {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xj-results-host > [inert],
+  .xj-results,
+  .xj-sheet > *,
+  .xj-plot {
+    animation: none !important;
+  }
+}
+.xj-chart input[type='range'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  margin: 0;
+}
+.xj-chart:focus-within {
+  outline: 1px solid var(--interactive-accent);
+}
+.xj-bar {
+  margin: 14px 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.xj-bar label {
+  display: flex;
+  align-items: center;
+}
+.xj-tabs {
+  border-top: 1px solid var(--background-modifier-border);
+  padding-top: 16px;
+  justify-content: flex-start;
+  gap: 4px;
+}
+.xj-tabs button {
+  background: none;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+.xj-tabs button.is-active,
+.xj-link:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.xj-body {
+  height: min(32vh, 280px);
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.9;
+  position: relative;
+  font-family: var(--font-text);
+}
+.xj-row {
+  font-family: var(--font-interface);
+  font-size: 14px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.xj-link {
+  cursor: pointer;
+}
+.xj-caret {
+  border-left: 2px solid var(--interactive-accent);
+}
+.nav-file-title[data-path$='.meditate.md'] .nav-file-title-content::before {
+  content: '◌';
+  color: var(--interactive-accent);
+  margin-right: 0.45em;
+}
+
+/* The edges recede first. The editor remains live and untransformed. */
+body.xj-flow {
+  --xj-drift: cubic-bezier(0.32, 0.02, 0.13, 1);
+}
+.xj-flow .workspace-split.mod-sidedock {
+  min-width: 0 !important;
+  overflow: hidden;
+  transition:
+    width 1.16s var(--xj-drift),
+    opacity 0.64s ease 0.32s !important;
+}
+.xj-flow .workspace-ribbon {
+  overflow: hidden;
+  min-width: 0;
+  transition:
+    flex-basis 1.16s var(--xj-drift),
+    padding 1.16s var(--xj-drift),
+    opacity 0.6s ease !important;
+}
+.xj-writing .workspace-split.mod-sidedock,
+.xj-writing .workspace-ribbon {
+  width: 0 !important;
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 0.1s, 0s !important;
+}
+.xj-writing .workspace-ribbon {
+  flex-basis: 0 !important;
+  padding-inline: 0 !important;
+}
+.xj-flow :is(.workspace-tab-header-container, .view-header, .inline-title, .status-bar, .titlebar) {
+  transition: opacity 0.76s var(--xj-drift) !important;
+}
+.xj-writing
+  :is(.workspace-tab-header-container, .view-header, .inline-title, .status-bar, .titlebar):not(
+    :hover
+  ):not(:focus-within) {
+  opacity: 0;
+}
+.xj-writing .mod-active .markdown-source-view.mod-cm6 .cm-sizer {
+  max-width: var(--file-line-width, 700px);
+  margin-inline: auto;
+}
+body button.xj-finish:not([hidden]) {
+  position: fixed;
+  z-index: var(--layer-status-bar, 15);
+  inset: auto 50% 20px auto;
+  transform: translate(50%, 0);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 15px;
+  height: auto;
+  border: 0;
+  box-shadow: none;
+  border-radius: 20px;
+  background: var(--background-primary);
+  font: 13px var(--font-interface);
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity 0.85s ease;
+}
+body button.xj-finish:is(.xj-visible, :hover, :focus-visible):not([hidden]) {
+  opacity: 0.86;
+}
+body button.xj-finish:is(:hover, :focus-visible):not([hidden]) {
+  background: var(--background-secondary);
+  opacity: 1;
+  transition-duration: 0.24s;
+}
+.xj-finish kbd:empty {
+  display: none;
+}
+.xj-finish kbd {
+  font: 12px var(--font-interface);
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: var(--text-muted);
+}
+.xj-ripple {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 32%,
+    var(--interactive-accent) 48%,
+    transparent 67%
+  );
+  animation: xj-spread 1.85s cubic-bezier(0.22, 0.4, 0.21, 1) both;
+}
+@keyframes xj-spread {
+  0% {
+    opacity: 0;
+    transform: scale(0.24);
+  }
+  34% {
+    opacity: 0.055;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.58);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xj-flow
+    :is(
+      .workspace-split.mod-sidedock,
+      .workspace-ribbon,
+      .workspace-tab-header-container,
+      .view-header,
+      .inline-title,
+      .status-bar,
+      .titlebar
+    ),
+  body button.xj-finish:not([hidden]) {
+    transition: none !important;
+  }
+}
+body button.xj-finish[hidden] {
+  display: none !important;
+}
+.xj-connect {
+  padding: 12px 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+.xj-connect summary {
+  color: var(--text-normal);
+  cursor: pointer;
+}
+.xj-connect [role='status'] {
+  color: var(--text-accent);
+}
+
+.cm-editor.xj-custom-caret .cm-content,
+.cm-editor.xj-custom-caret .cm-line {
+  caret-color: transparent !important;
+}
+.cm-editor.xj-custom-caret .cm-cursorLayer {
+  visibility: hidden !important;
+}
+.xj-white-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 3px;
+  background: #e6e6e6;
+  opacity: 0.95;
+  mix-blend-mode: difference;
+  box-shadow: 0 0 7px #e6e6e680;
+}

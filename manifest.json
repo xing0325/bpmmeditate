@@ -1,0 +1,9 @@
+{
+  "id": "xijian",
+  "name": "bpmmeditate",
+  "version": "0.5.1",
+  "minAppVersion": "1.8.0",
+  "description": "自由书写，查看输入节奏、停顿、修改与同步回放。在本机保存书写记录。",
+  "author": "Chichu",
+  "isDesktopOnly": true
+}
